@@ -5,9 +5,9 @@
 - منبع داده: Open-Meteo (رایگان، بدون نیاز به API key)
 
 متغیرهای محیطی (در GitHub Secrets):
-    BOT_TOKEN  توکن ربات از BotFather
-    CHAT_IDS   مقصدها، جداشده با کاما. هر مقصد: chat_id یا chat_id:thread_id (برای تاپیک گروه)
-               مثال: -1002692192162:1331
+    BOT_TOKEN  8817619282:AAG8gG21TqPyAiRwHDM9VmnnkyvGWdKblPc
+    CHAT_IDS   -1002692192162:1331
+               
 """
 
 import asyncio
