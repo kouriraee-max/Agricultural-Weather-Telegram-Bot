@@ -12,7 +12,7 @@ import jdatetime
 # تنظیمات اصلی
 # =========================
 
-BOT_TOKEN = os.getenv("8817619282:AAEnUHh_Li08Jv5-nDG3VvLTk5H9Jtk8PtA", "").strip()
+BOT_TOKEN = os.getenv("BOT_TOKEN", "").strip()
 
 if not BOT_TOKEN:
     raise ValueError("BOT_TOKEN در GitHub Secrets تنظیم نشده یا به Workflow منتقل نشده است.")
