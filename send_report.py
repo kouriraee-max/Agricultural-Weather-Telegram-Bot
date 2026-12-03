@@ -1,14 +1,3 @@
-"""
-ربات هواشناسی کشاورزی آذربایجان
-- با GitHub Actions هر روز ساعت ۷ صبح (به وقت تهران) اجرا می‌شود و گزارش را می‌فرستد
-- بر اساس پیش‌بینی، توصیه‌هایی برای باغداران پسته و بادام ارائه می‌دهد
-- منبع داده: Open-Meteo (رایگان، بدون نیاز به API key)
-
-متغیرهای محیطی (در GitHub Secrets):
-    BOT_TOKEN  8817619282:AAEnUHh_Li08Jv5-nDG3VvLTk5H9Jtk8PtA
-    CHAT_IDS   -1002692192162:1331
-               
-"""
 
 import asyncio
 import datetime as dt
@@ -20,12 +9,69 @@ from zoneinfo import ZoneInfo
 import aiohttp
 import jdatetime
 
-BOT_TOKEN = os.environ["BOT_TOKEN"]
-# یک یا چند chat id، جداشده با کاما (گروه و/یا چت خصوصی)
-CHAT_IDS = [x.strip() for x in os.environ["CHAT_IDS"].split(",") if x.strip()]
+# =========================
+# تنظیمات اصلی
+# =========================
+
+BOT_TOKEN = os.getenv("8817619282:AAEnUHh_Li08Jv5-nDG3VvLTk5H9Jtk8PtA", "").strip()
+
+if not BOT_TOKEN:
+    raise ValueError("BOT_TOKEN در متغیرهای محیطی تنظیم نشده است.")
+
+# شناسه گروه و تاپیک
+# فرمت: CHAT_ID:THREAD_ID
+CHAT_IDS_RAW = os.getenv("CHAT_IDS", "").strip()
+
+if not CHAT_IDS_RAW:
+    raise ValueError("CHAT_IDS تنظیم نشده است.")
+
+CHAT_IDS = []
+
+for item in CHAT_IDS_RAW.split(","):
+    item = item.strip()
+
+    try:
+        if ":" in item:
+            chat_id, thread_id = item.split(":", 1)
+
+            CHAT_IDS.append({
+                "chat_id": int(chat_id),
+                "message_thread_id": int(thread_id)
+            })
+        else:
+            CHAT_IDS.append({
+                "chat_id": int(item),
+                "message_thread_id": None
+            })
+
+    except ValueError:
+        raise ValueError(f"شناسه چت نامعتبر است: {item}")
+
+# =========================
+# زمان و منطقه زمانی
+# =========================
+
 TZ = ZoneInfo("Asia/Tehran")
-SEND_TIME = dt.time(7, 0, tzinfo=TZ)
+
 BOT_TITLE = "هواشناسی کشاورزی آذربایجان"
+
+# ساعت اجرای گزارش
+SEND_TIME = dt.time(7, 0, tzinfo=TZ)
+
+# =========================
+# لاگ برنامه
+# =========================
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+logger = logging.getLogger(__name__)
+
+logger.info("تنظیمات ربات با موفقیت بارگذاری شد.")
+logger.info(f"تعداد مقصدهای ارسال: {len(CHAT_IDS)}")
+
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("agri-weather")
