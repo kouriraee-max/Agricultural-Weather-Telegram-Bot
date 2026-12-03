@@ -5,7 +5,7 @@
 - منبع داده: Open-Meteo (رایگان، بدون نیاز به API key)
 
 متغیرهای محیطی (در GitHub Secrets):
-    BOT_TOKEN  8817619282:AAG8gG21TqPyAiRwHDM9VmnnkyvGWdKblPc
+    BOT_TOKEN  8817619282:AAEnUHh_Li08Jv5-nDG3VvLTk5H9Jtk8PtA
     CHAT_IDS   -1002692192162:1331
                
 """
