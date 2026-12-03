@@ -1,3 +1,4 @@
+
 name: Daily agri weather
 
 on:
@@ -9,14 +10,39 @@ jobs:
   send:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
-      - run: python send_report.py
+
+      - name: Check GitHub Secrets
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
           CHAT_IDS: ${{ secrets.CHAT_IDS }}
+        run: |
+          if [ -z "$BOT_TOKEN" ]; then
+            echo "ERROR: BOT_TOKEN not found!"
+            exit 1
+          fi
+
+          if [ -z "$CHAT_IDS" ]; then
+            echo "ERROR: CHAT_IDS not found!"
+            exit 1
+          fi
+
+          echo "SUCCESS: Both secrets loaded!"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run weather report
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_IDS: ${{ secrets.CHAT_IDS }}
+        run: python send_report.py
